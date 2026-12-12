@@ -124,6 +124,31 @@ def test_hardware_requirement_changes_selection(service):
     assert request['quote']['id'] == 'OFF-103'
 
 
+@pytest.mark.parametrize('hardware', ['512 GB SSD and 32 GB RAM', '512 GB SSD with RAM: 32 GB'])
+def test_demo_uses_explicit_ram_instead_of_storage(service, hardware):
+    description = (
+        f'Buy 3 laptops with {hardware} for Bengaluru under INR 500000, '
+        f'delivery by {today() + timedelta(days=21)}.'
+    )
+    request = service.create(NewRequest(title='Engineering laptops', description=description), OWNER)
+
+    assert request['status'] == 'awaiting_approval'
+    assert request['spec']['min_ram_gb'] == 32
+    assert request['quote']['id'] == 'OFF-103'
+
+
+def test_demo_lakh_budget_accepts_offer_at_exact_ceiling(service):
+    description = (
+        'Buy 3 laptops with 16 GB RAM for Bengaluru under INR 2.187 lakh, '
+        f'delivery by {today() + timedelta(days=21)}.'
+    )
+    request = service.create(NewRequest(title='Engineering laptops', description=description), OWNER)
+
+    assert request['spec']['budget_limit'] == 218700
+    assert request['status'] == 'awaiting_approval'
+    assert request['quote']['total'] == 218700
+
+
 def test_budget_race_revalidated(service):
     request = purchase(service)
     approve(service, request)

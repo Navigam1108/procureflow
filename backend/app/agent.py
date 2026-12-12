@@ -2,6 +2,7 @@
 import json
 import re
 from datetime import date, datetime
+from decimal import Decimal
 from typing import TypedDict
 from zoneinfo import ZoneInfo
 
@@ -40,10 +41,18 @@ def extract_demo(text: str, previous: dict | None = None) -> dict:
     if amount:
         unit = amount[2] or ''
         multiplier = 100000 if unit.startswith(('lakh', 'lac')) else 10000000 if unit.startswith('crore') else 1000 if unit == 'k' else 1000000 if unit == 'million' else 1
-        spec['budget_limit'] = int(float(amount[1]) * multiplier)
-    ram = re.search(r'(\d+)\s*gb(?:\s+ram)?', lower)
-    if ram:
-        spec['min_ram_gb'] = int(ram[1])
+        spec['budget_limit'] = int(Decimal(amount[1]) * multiplier)
+    explicit_ram = re.search(
+        r'\b(\d+)\s*gb\s*(?:of\s+)?(?:ram|memory)\b|'
+        r'\b(?:ram|memory)\s*[:=]?\s*(\d+)\s*gb\b',
+        lower,
+    )
+    if explicit_ram:
+        spec['min_ram_gb'] = int(explicit_ram[1] or explicit_ram[2])
+    else:
+        ram = re.search(r'(\d+)\s*gb\b', lower)
+        if ram:
+            spec['min_ram_gb'] = int(ram[1])
     for city in ['Bengaluru', 'Bangalore', 'Mumbai', 'Delhi', 'Hyderabad', 'Pune', 'Chennai', 'Dubai', 'Singapore']:
         if city.lower() in lower:
             spec['location'] = 'Bengaluru' if city == 'Bangalore' else city
