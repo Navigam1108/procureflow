@@ -1262,19 +1262,14 @@ tbody tr:has(.request-name):hover {
   padding: 25px 0 3px;
   gap: 15px;
 }
-.page-footer > span {
-  display: flex;
+.footer-feedback {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 8px;
-  color: #b0b7a8;
-}
-.footer-mark {
-  font-family: "Manrope", sans-serif;
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -1px;
-  color: #9daa91;
+  gap: 4px;
+  font-size: 12px;
+  color: #426035;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .page-footer > small {
   font-size: 8px;

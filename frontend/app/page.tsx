@@ -1285,10 +1285,15 @@ export default function Home() {
                 </>
               )}
               <footer className="page-footer">
-                <span>
-                  <span className="footer-mark">p.</span>Thoughtful purchasing.
-                  A clear trail.
-                </span>
+                <a
+                  className="footer-feedback"
+                  href="https://github.com/Navigam1108/procureflow/issues/new?template=demo-feedback.yml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Report demo feedback{" "}
+                  <ArrowUpRight aria-hidden="true" size={13} />
+                </a>
                 <small>
                   Synthetic demo data · No real purchases or payments
                 </small>

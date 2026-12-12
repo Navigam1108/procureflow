@@ -1,0 +1,44 @@
+name: ProcureFlow demo feedback
+description: Report a problem or suggest a workflow improvement from a demo session.
+body:
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you try it?
+      options:
+        - Hosted demo on Hugging Face
+        - Local demo
+        - Other deployment
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Which part of the workflow?
+      options:
+        - Request intake and clarification
+        - Supplier comparison
+        - Review and approval
+        - Order creation or download
+        - Another screen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and synthetic input
+      description: Share the steps you took and the sample request or option you used.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what should change?
+      description: Include the visible status or error if there was one. Describe the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Browser or screenshot (optional)
+      description: Use synthetic examples and remove credentials and private information from attachments.
